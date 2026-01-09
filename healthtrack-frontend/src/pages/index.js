@@ -1,0 +1,10 @@
+export { default as Home } from './Home';
+export { default as Login } from './Login';
+export { default as Register } from './Register';
+export { default as Dashboard } from './Dashboard';
+export { default as HealthMetrics } from './HealthMetrices';
+export { default as Medicines } from './Medicines';
+export { default as Appointments } from './Appointments';
+export { default as HealthRecords } from './HealthRecords';
+export { default as Profile } from './Profile';
+export { default as NotFound } from './NotFound';
