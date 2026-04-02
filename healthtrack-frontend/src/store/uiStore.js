@@ -20,10 +20,10 @@ const useUIStore = create(
       loadingMessage: '',
       alert: null, 
 
-      // Search
+      
       searchQuery: '',
 
-      // Filter
+      
       filters: {},
 
       // Pagination

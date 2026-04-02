@@ -32,14 +32,14 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
-    // Handle different error scenarios
+    
     if (error.response) {
-      // Server responded with error status
+      
       const { status, data } = error.response;
 
       switch (status) {
         case 401:
-          // Unauthorized - clear token and redirect to login
+          // unauthorized clear token and redirect to login
           localStorage.removeItem('token');
           localStorage.removeItem('user');
           toast.error('Session expired. Please login again.');

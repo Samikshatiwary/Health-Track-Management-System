@@ -433,7 +433,7 @@ const useHealthStore = create((set, get) => ({
   setCurrentAppointment: (appointment) => set({ currentAppointment: appointment }),
   setCurrentRecord: (record) => set({ currentRecord: record }),
 
-  // Clear all data (for logout)
+  // clear all data for logout
   clearAllData: () => set({
     healthMetrics: [],
     medicines: [],
