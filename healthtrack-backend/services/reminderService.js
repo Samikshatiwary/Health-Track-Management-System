@@ -120,7 +120,7 @@ const sendAppointmentReminders = async () => {
   }
 };
 
-// initialize reminder schedulers
+
 const initializeReminders = () => {
   // Check for medicine reminders every minute
   cron.schedule('* * * * *', () => {
