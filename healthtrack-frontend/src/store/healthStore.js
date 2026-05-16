@@ -34,19 +34,23 @@ import toast from 'react-hot-toast';
 
 const useHealthStore = create((set, get) => ({
   healthMetrics: [],
+  metricsPagination: null,
   currentMetric: null,
   healthStats: null,
   bmiData: null,
 
   medicines: [],
+  medicinesPagination: null,
   todaysMedicines: [],
   currentMedicine: null,
 
   appointments: [],
+  appointmentsPagination: null,
   upcomingAppointments: [],
   currentAppointment: null,
 
   healthRecords: [],
+  recordsPagination: null,
   currentRecord: null,
 
   isLoading: false,
@@ -58,12 +62,16 @@ const useHealthStore = create((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await getHealthMetrics(params);
-      set({ healthMetrics: response.data, isLoading: false });
+      set({
+        healthMetrics: response.data,
+        metricsPagination: response.pagination || null,
+        isLoading: false,
+      });
       return response;
     } catch (error) {
-      set({ 
-        isLoading: false, 
-        error: error.response?.data?.message || 'Failed to fetch health metrics' 
+      set({
+        isLoading: false,
+        error: error.response?.data?.message || 'Failed to fetch health metrics'
       });
       throw error;
     }
@@ -152,12 +160,16 @@ const useHealthStore = create((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await getMedicines(params);
-      set({ medicines: response.data, isLoading: false });
+      set({
+        medicines: response.data,
+        medicinesPagination: response.pagination || null,
+        isLoading: false,
+      });
       return response;
     } catch (error) {
-      set({ 
-        isLoading: false, 
-        error: error.response?.data?.message || 'Failed to fetch medicines' 
+      set({
+        isLoading: false,
+        error: error.response?.data?.message || 'Failed to fetch medicines'
       });
       throw error;
     }
@@ -229,10 +241,22 @@ const useHealthStore = create((set, get) => ({
   },
 
   // Mark medicine as taken
-  markMedicineTaken: async (id) => {
+  markMedicineTaken: async (id, payload = {}) => {
     try {
-      await markMedicineTaken(id);
+      const response = await markMedicineTaken(id, payload);
+      const log = response.data?.log;
+      set((state) => ({
+        todaysMedicines: state.todaysMedicines.map((medicine) => {
+          if (medicine._id !== id) return medicine;
+          const todayLogs = [...(medicine.todayLogs || []), log].filter(Boolean);
+          const takenSlots = todayLogs
+            .map((entry) => entry.scheduledTime)
+            .filter(Boolean);
+          return { ...medicine, todayLogs, takenSlots };
+        }),
+      }));
       toast.success('Medicine marked as taken');
+      return response;
     } catch (error) {
       throw error;
     }
@@ -243,12 +267,16 @@ const useHealthStore = create((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await getAppointments(params);
-      set({ appointments: response.data, isLoading: false });
+      set({
+        appointments: response.data,
+        appointmentsPagination: response.pagination || null,
+        isLoading: false,
+      });
       return response;
     } catch (error) {
-      set({ 
-        isLoading: false, 
-        error: error.response?.data?.message || 'Failed to fetch appointments' 
+      set({
+        isLoading: false,
+        error: error.response?.data?.message || 'Failed to fetch appointments'
       });
       throw error;
     }
@@ -343,12 +371,16 @@ const useHealthStore = create((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await getHealthRecords(params);
-      set({ healthRecords: response.data, isLoading: false });
+      set({
+        healthRecords: response.data,
+        recordsPagination: response.pagination || null,
+        isLoading: false,
+      });
       return response;
     } catch (error) {
-      set({ 
-        isLoading: false, 
-        error: error.response?.data?.message || 'Failed to fetch health records' 
+      set({
+        isLoading: false,
+        error: error.response?.data?.message || 'Failed to fetch health records'
       });
       throw error;
     }
@@ -436,9 +468,13 @@ const useHealthStore = create((set, get) => ({
   // clear all data for logout
   clearAllData: () => set({
     healthMetrics: [],
+    metricsPagination: null,
     medicines: [],
+    medicinesPagination: null,
     appointments: [],
+    appointmentsPagination: null,
     healthRecords: [],
+    recordsPagination: null,
     todaysMedicines: [],
     upcomingAppointments: [],
     healthStats: null,

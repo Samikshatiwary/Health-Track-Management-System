@@ -61,9 +61,42 @@ export const deleteMedicine = async (id) => {
 };
 
 // Mark medicine as taken
-export const markMedicineTaken = async (id) => {
+export const markMedicineTaken = async (id, payload = {}) => {
   try {
-    const response = await axios.post(`/medicines/${id}/taken`);
+    const response = await axios.post(`/medicines/${id}/taken`, payload);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+// Get intake history for a medicine
+export const getMedicineHistory = async (id, params = {}) => {
+  try {
+    const response = await axios.get(`/medicines/${id}/history`, { params });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+// Preview interactions for a candidate drug name against the profile's active meds
+export const previewInteractions = async (name, excludeMedicineId) => {
+  try {
+    const response = await axios.post('/medicines/interactions/preview', {
+      name,
+      excludeMedicineId,
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+// Audit every pair of currently-active medicines on the profile
+export const getActiveInteractions = async () => {
+  try {
+    const response = await axios.get('/medicines/interactions');
     return response.data;
   } catch (error) {
     throw error;

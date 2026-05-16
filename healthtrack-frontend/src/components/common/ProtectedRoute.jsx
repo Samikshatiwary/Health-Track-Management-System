@@ -15,8 +15,13 @@ const ProtectedRoute = ({ children }) => {
     }
   }, [isAuthenticated, fetchCurrentUser]);
 
-  // Show loader while checking authentication
-  if (isLoading) {
+  const token = localStorage.getItem('token');
+
+  // While a token exists but auth hasn't been confirmed yet, wait on the
+  // loader instead of redirecting. Redirecting here causes a /login flash and
+  // can race with PublicRoute into a bounce loop. The effect above verifies
+  // the token; a bad token gets cleared + redirected by the axios 401 handler.
+  if (isLoading || (token && !isAuthenticated)) {
     return <Loader fullScreen message="Authenticating..." />;
   }
 

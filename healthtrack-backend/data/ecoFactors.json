@@ -1,0 +1,37 @@
+[
+  { "key": "car-petrol", "category": "transport", "label": "Petrol car", "unit": "km", "factorKgPerUnit": 0.192 },
+  { "key": "car-diesel", "category": "transport", "label": "Diesel car", "unit": "km", "factorKgPerUnit": 0.171 },
+  { "key": "car-electric", "category": "transport", "label": "Electric car (India grid)", "unit": "km", "factorKgPerUnit": 0.053 },
+  { "key": "motorcycle", "category": "transport", "label": "Motorcycle / scooter", "unit": "km", "factorKgPerUnit": 0.103 },
+  { "key": "auto-rickshaw", "category": "transport", "label": "Auto-rickshaw", "unit": "km", "factorKgPerUnit": 0.115 },
+  { "key": "bus", "category": "transport", "label": "Bus (city)", "unit": "km", "factorKgPerUnit": 0.105 },
+  { "key": "metro", "category": "transport", "label": "Metro / local train", "unit": "km", "factorKgPerUnit": 0.041 },
+  { "key": "train", "category": "transport", "label": "Long-distance train", "unit": "km", "factorKgPerUnit": 0.035 },
+  { "key": "flight-short", "category": "transport", "label": "Short-haul flight", "unit": "km", "factorKgPerUnit": 0.246 },
+  { "key": "flight-long", "category": "transport", "label": "Long-haul flight", "unit": "km", "factorKgPerUnit": 0.149 },
+  { "key": "cycle", "category": "transport", "label": "Cycling", "unit": "km", "factorKgPerUnit": 0 },
+  { "key": "walk", "category": "transport", "label": "Walking", "unit": "km", "factorKgPerUnit": 0 },
+
+  { "key": "meal-beef", "category": "food", "label": "Beef meal", "unit": "meal", "factorKgPerUnit": 7.2 },
+  { "key": "meal-lamb", "category": "food", "label": "Lamb / mutton meal", "unit": "meal", "factorKgPerUnit": 6.0 },
+  { "key": "meal-pork", "category": "food", "label": "Pork meal", "unit": "meal", "factorKgPerUnit": 2.4 },
+  { "key": "meal-chicken", "category": "food", "label": "Chicken meal", "unit": "meal", "factorKgPerUnit": 1.5 },
+  { "key": "meal-fish", "category": "food", "label": "Fish meal", "unit": "meal", "factorKgPerUnit": 1.4 },
+  { "key": "meal-egg", "category": "food", "label": "Egg meal", "unit": "meal", "factorKgPerUnit": 0.9 },
+  { "key": "meal-dairy", "category": "food", "label": "Dairy-heavy meal", "unit": "meal", "factorKgPerUnit": 1.1 },
+  { "key": "meal-vegetarian", "category": "food", "label": "Vegetarian meal", "unit": "meal", "factorKgPerUnit": 0.6 },
+  { "key": "meal-vegan", "category": "food", "label": "Vegan meal", "unit": "meal", "factorKgPerUnit": 0.4 },
+
+  { "key": "electricity-india", "category": "energy", "label": "Grid electricity (India)", "unit": "kWh", "factorKgPerUnit": 0.708 },
+  { "key": "lpg-cooking", "category": "energy", "label": "LPG cooking", "unit": "kg", "factorKgPerUnit": 2.98 },
+  { "key": "ac-hours", "category": "energy", "label": "AC use (1.5 ton)", "unit": "hour", "factorKgPerUnit": 1.0 },
+  { "key": "geyser", "category": "energy", "label": "Electric geyser", "unit": "hour", "factorKgPerUnit": 1.5 },
+
+  { "key": "shopping-clothing", "category": "shopping", "label": "Clothing item (new)", "unit": "item", "factorKgPerUnit": 15 },
+  { "key": "shopping-electronics", "category": "shopping", "label": "Electronics (small)", "unit": "item", "factorKgPerUnit": 35 },
+  { "key": "shopping-secondhand", "category": "shopping", "label": "Secondhand item", "unit": "item", "factorKgPerUnit": 2 },
+
+  { "key": "waste-landfill", "category": "waste", "label": "Mixed waste to landfill", "unit": "kg", "factorKgPerUnit": 0.58 },
+  { "key": "waste-recycled", "category": "waste", "label": "Recycled waste", "unit": "kg", "factorKgPerUnit": 0.05 },
+  { "key": "waste-composted", "category": "waste", "label": "Composted food waste", "unit": "kg", "factorKgPerUnit": 0.01 }
+]

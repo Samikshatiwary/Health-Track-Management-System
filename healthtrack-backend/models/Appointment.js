@@ -2,10 +2,19 @@ const mongoose = require('mongoose');
 
 const appointmentSchema = new mongoose.Schema(
   {
+    profile: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Profile',
+      required: true,
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
+    },
+    doctor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Doctor',
     },
     doctorName: {
       type: String,
@@ -15,6 +24,8 @@ const appointmentSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    hospital: String,
+    consultationFee: Number,
     appointmentDate: {
       type: Date,
       required: true,
@@ -57,7 +68,7 @@ const appointmentSchema = new mongoose.Schema(
   }
 );
 
-// Index for faster queries
-appointmentSchema.index({ user: 1, appointmentDate: 1 });
+appointmentSchema.index({ profile: 1, appointmentDate: 1 });
+appointmentSchema.index({ doctor: 1, appointmentDate: 1, appointmentTime: 1 });
 
 module.exports = mongoose.model('Appointment', appointmentSchema);

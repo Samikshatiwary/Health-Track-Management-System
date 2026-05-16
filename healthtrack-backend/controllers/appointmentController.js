@@ -1,12 +1,35 @@
 const Appointment = require('../models/Appointment');
 const sendEmail = require('../services/emailService');
+const paginate = require('../utils/paginate');
+
+// How early/late the user can join a virtual appointment, in minutes.
+// Industry norm: open the room 15 min before, close 60 min after.
+const JOIN_BEFORE_MIN = 15;
+const JOIN_AFTER_MIN = 60;
+
+// Parse "HH:MM" into total minutes since midnight
+const parseTimeMinutes = (hhmm) => {
+  if (!hhmm || typeof hhmm !== 'string') return 0;
+  const [h, m] = hhmm.split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+};
+
+// Combine appointmentDate + appointmentTime into one Date
+const combineDateTime = (date, hhmm) => {
+  const d = new Date(date);
+  const mins = parseTimeMinutes(hhmm);
+  d.setHours(0, 0, 0, 0);
+  d.setMinutes(mins);
+  return d;
+};
 
 
 exports.createAppointment = async (req, res) => {
   try {
     const appointment = await Appointment.create({
-      user: req.user._id,
       ...req.body,
+      profile: req.profile._id,
+      user: req.user._id,
     });
 
     // Send confirmation email
@@ -52,9 +75,9 @@ exports.createAppointment = async (req, res) => {
 
 exports.getAppointments = async (req, res) => {
   try {
-    const { status, upcoming } = req.query;
+    const { status, upcoming, page, limit } = req.query;
 
-    let query = { user: req.user._id };
+    let query = { profile: req.profile._id };
 
     if (status) {
       query.status = status;
@@ -65,14 +88,17 @@ exports.getAppointments = async (req, res) => {
       query.status = 'scheduled';
     }
 
-    const appointments = await Appointment.find(query).sort({
-      appointmentDate: 1,
+    const { items, pagination } = await paginate(Appointment, query, {
+      page,
+      limit,
+      sort: { appointmentDate: 1 },
     });
 
     res.json({
       success: true,
-      count: appointments.length,
-      data: appointments,
+      count: items.length,
+      pagination,
+      data: items,
     });
   } catch (error) {
     res.status(500).json({
@@ -87,7 +113,7 @@ exports.getAppointment = async (req, res) => {
   try {
     const appointment = await Appointment.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!appointment) {
@@ -114,7 +140,7 @@ exports.updateAppointment = async (req, res) => {
   try {
     let appointment = await Appointment.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!appointment) {
@@ -150,7 +176,7 @@ exports.cancelAppointment = async (req, res) => {
   try {
     let appointment = await Appointment.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!appointment) {
@@ -200,7 +226,7 @@ exports.deleteAppointment = async (req, res) => {
   try {
     const appointment = await Appointment.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!appointment) {
@@ -225,13 +251,93 @@ exports.deleteAppointment = async (req, res) => {
 };
 
 
+// Return the meeting room info if the appointment is virtual, scheduled, and
+// within the join window. The room is hosted on the public Jitsi service;
+// no token is needed — knowing the room name is the credential, which is why
+// the link is only handed out after this access check.
+exports.getTeleconsultInfo = async (req, res) => {
+  try {
+    const appointment = await Appointment.findOne({
+      _id: req.params.id,
+      profile: req.profile._id,
+    }).populate('doctor', 'name title specialty hospital');
+
+    if (!appointment) {
+      return res
+        .status(404)
+        .json({ success: false, message: 'Appointment not found' });
+    }
+    if (appointment.type !== 'virtual') {
+      return res.status(400).json({
+        success: false,
+        message: 'This appointment is in-person, not a teleconsult.',
+      });
+    }
+    if (appointment.status !== 'scheduled') {
+      return res.status(400).json({
+        success: false,
+        message: `Appointment is ${appointment.status}.`,
+      });
+    }
+    if (!appointment.meetingLink) {
+      return res.status(400).json({
+        success: false,
+        message: 'No meeting link on this appointment.',
+      });
+    }
+
+    const startsAt = combineDateTime(
+      appointment.appointmentDate,
+      appointment.appointmentTime
+    );
+    const now = new Date();
+    const minutesUntilStart = Math.round((startsAt - now) / 60000);
+
+    const joinOpensAt = new Date(startsAt.getTime() - JOIN_BEFORE_MIN * 60000);
+    const joinClosesAt = new Date(startsAt.getTime() + JOIN_AFTER_MIN * 60000);
+
+    const canJoin = now >= joinOpensAt && now <= joinClosesAt;
+
+    let roomName = null;
+    try {
+      const url = new URL(appointment.meetingLink);
+      roomName = url.pathname.replace(/^\/+/, '');
+    } catch {
+      roomName = null;
+    }
+
+    res.json({
+      success: true,
+      data: {
+        appointmentId: appointment._id,
+        doctor: appointment.doctor,
+        doctorName: appointment.doctorName,
+        specialty: appointment.specialty,
+        appointmentDate: appointment.appointmentDate,
+        appointmentTime: appointment.appointmentTime,
+        startsAt,
+        joinOpensAt,
+        joinClosesAt,
+        minutesUntilStart,
+        canJoin,
+        meetingLink: appointment.meetingLink,
+        roomName,
+        displayName: req.user.name,
+        userEmail: req.user.email,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 exports.getUpcomingAppointments = async (req, res) => {
   try {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     const appointments = await Appointment.find({
-      user: req.user._id,
+      profile: req.profile._id,
       appointmentDate: { $gte: today },
       status: 'scheduled',
     })

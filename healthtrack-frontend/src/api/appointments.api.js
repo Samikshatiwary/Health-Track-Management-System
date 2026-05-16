@@ -84,3 +84,8 @@ export const getScheduledAppointments = async () => {
     throw error;
   }
 };
+
+export const getTeleconsultInfo = async (id) => {
+  const response = await axios.get(`/appointments/${id}/teleconsult`);
+  return response.data;
+};

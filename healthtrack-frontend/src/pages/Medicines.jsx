@@ -7,8 +7,10 @@ import {
   MedicineList,
   MedicineFilter,
 } from '@/components/medicine';
+import InteractionWarningList from '@/components/medicine/InteractionWarningList';
 import Modal from '@/components/common/Modal';
 import SearchBar from '@/components/common/SearchBar';
+import { getActiveInteractions } from '@/api/medicines.api';
 import toast from 'react-hot-toast';
 
 const Medicines = () => {
@@ -31,9 +33,21 @@ const Medicines = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState({});
+  const [activeInteractions, setActiveInteractions] = useState([]);
+
+  // Re-audit pairwise interactions whenever the medicine list changes.
+  const refreshInteractions = async () => {
+    try {
+      const response = await getActiveInteractions();
+      setActiveInteractions(response.data || []);
+    } catch (error) {
+      // silent — list still works without the banner
+    }
+  };
 
   useEffect(() => {
     fetchMedicines();
+    refreshInteractions();
   }, [fetchMedicines]);
 
   useEffect(() => {
@@ -65,7 +79,8 @@ const Medicines = () => {
         await addMedicine(data);
       }
       handleCloseModal();
-      fetchMedicines();
+      await fetchMedicines();
+      refreshInteractions();
     } catch (error) {
       console.error('Error saving medicine:', error);
     }
@@ -74,6 +89,7 @@ const Medicines = () => {
   const handleDelete = async (id) => {
     try {
       await deleteMedicine(id);
+      refreshInteractions();
     } catch (error) {
       console.error('Error deleting medicine:', error);
     }
@@ -146,6 +162,19 @@ const Medicines = () => {
           Add Medicine
         </button>
       </div>
+
+      {/* Active interaction warnings — pairwise audit of currently-active meds */}
+      {activeInteractions.length > 0 && (
+        <div className="card border border-warning-200">
+          <InteractionWarningList
+            title={`${activeInteractions.length} possible interaction${
+              activeInteractions.length === 1 ? '' : 's'
+            } in your active medicines`}
+            warnings={activeInteractions}
+            describePair={(w) => `${w.ingredientA} ↔ ${w.ingredientB}`}
+          />
+        </div>
+      )}
 
       {/* Filters */}
       <MedicineFilter

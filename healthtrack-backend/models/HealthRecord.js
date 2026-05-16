@@ -2,6 +2,11 @@ const mongoose = require('mongoose');
 
 const healthRecordSchema = new mongoose.Schema(
   {
+    profile: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Profile',
+      required: true,
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
@@ -57,7 +62,6 @@ const healthRecordSchema = new mongoose.Schema(
   }
 );
 
-// Index for faster queries
-healthRecordSchema.index({ user: 1, date: -1 });
+healthRecordSchema.index({ profile: 1, date: -1 });
 
 module.exports = mongoose.model('HealthRecord', healthRecordSchema);

@@ -8,28 +8,26 @@ const {
   cancelAppointment,
   deleteAppointment,
   getUpcomingAppointments,
+  getTeleconsultInfo,
 } = require('../controllers/appointmentController');
 const { protect } = require('../middleware/auth');
+const resolveProfile = require('../middleware/resolveProfile');
 
 
-router.post('/', protect, createAppointment);
+router.post('/', protect, resolveProfile(true), createAppointment);
 
+router.get('/', protect, resolveProfile(), getAppointments);
 
-router.get('/', protect, getAppointments);
+router.get('/upcoming', protect, resolveProfile(), getUpcomingAppointments);
 
+router.get('/:id/teleconsult', protect, resolveProfile(), getTeleconsultInfo);
 
-router.get('/upcoming', protect, getUpcomingAppointments);
+router.get('/:id', protect, resolveProfile(), getAppointment);
 
+router.put('/:id', protect, resolveProfile(true), updateAppointment);
 
-router.get('/:id', protect, getAppointment);
+router.put('/:id/cancel', protect, resolveProfile(true), cancelAppointment);
 
-
-router.put('/:id', protect, updateAppointment);
-
-
-router.put('/:id/cancel', protect, cancelAppointment);
-
-
-router.delete('/:id', protect, deleteAppointment);
+router.delete('/:id', protect, resolveProfile(true), deleteAppointment);
 
 module.exports = router;

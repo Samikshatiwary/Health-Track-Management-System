@@ -1,17 +1,20 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiMenu, FiBell, FiUser, FiLogOut, FiSettings } from 'react-icons/fi';
-import { useAuthStore, useUIStore } from '@/store';
+import { useAuthStore, useUIStore, useProfileStore } from '@/store';
 import { getInitials } from '@/utils/formatters';
+import ProfileSwitcher from './ProfileSwitcher';
 
 const Navbar = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuthStore();
   const { toggleSidebar, isSidebarOpen } = useUIStore();
+  const { clearProfiles, pendingInvites } = useProfileStore();
   const [showDropdown, setShowDropdown] = React.useState(false);
 
   const handleLogout = () => {
     logout();
+    clearProfiles();
     navigate('/login');
   };
 
@@ -41,14 +44,21 @@ const Navbar = () => {
 
           {/* Right Section - Notifications & Profile */}
           <div className="flex items-center gap-3">
-            {/* Notifications */}
-            <button
+            <ProfileSwitcher />
+
+            {/* Notifications — pending invites */}
+            <Link
+              to="/family"
               className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Notifications"
+              aria-label="Pending invites"
             >
               <FiBell className="w-5 h-5 text-gray-600" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-danger-500 rounded-full"></span>
-            </button>
+              {pendingInvites.length > 0 && (
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 text-[10px] font-bold text-white bg-danger-500 rounded-full flex items-center justify-center">
+                  {pendingInvites.length}
+                </span>
+              )}
+            </Link>
 
             {/* Profile Dropdown */}
             <div className="relative">

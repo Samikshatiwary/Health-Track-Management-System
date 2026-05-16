@@ -1,0 +1,230 @@
+openapi: 3.0.0
+info:
+  title: HealthTrack API — remaining routes
+  version: 1.0.0
+paths:
+  /api/profiles:
+    get:
+      tags: [Profiles]
+      summary: List the caller's own profiles + profiles shared with them
+      responses: { 200: { description: Array of profiles + role on each } }
+    post:
+      tags: [Profiles]
+      summary: Create a new family-member profile
+      responses: { 201: { description: Created profile } }
+  /api/profiles/{id}:
+    put:
+      tags: [Profiles]
+      summary: Update a profile (owner-only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { 200: { description: Updated profile } }
+    delete:
+      tags: [Profiles]
+      summary: Delete a profile — primary self-profile is protected
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { 204: { description: Deleted } }
+  /api/profiles/{id}/invites:
+    post:
+      tags: [Profiles]
+      summary: Invite a caregiver / view-only member to a profile (email-based, 7-day expiry)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { 201: { description: Invite created — token mailed } }
+  /api/profiles/invites/{token}/accept:
+    post:
+      tags: [Profiles]
+      summary: Accept an invite token and join a profile's sharedWith list
+      parameters:
+        - in: path
+          name: token
+          required: true
+          schema: { type: string }
+      responses: { 200: { description: Profile now accessible to the caller } }
+
+  /api/health-metrics:
+    get:
+      tags: [HealthMetrics]
+      summary: List metrics for the active profile (paginated)
+      parameters:
+        - $ref: '#/components/parameters/ProfileHeader'
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 30 }
+      responses: { 200: { description: Paginated metrics } }
+    post:
+      tags: [HealthMetrics]
+      summary: Log a new metrics entry (BP / sugar / weight / heart rate / mood)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Metric created } }
+
+  /api/appointments:
+    get:
+      tags: [Appointments]
+      summary: List appointments for the active profile (with optional status / range filters)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Paginated appointments } }
+  /api/appointments/{id}/teleconsult:
+    get:
+      tags: [Appointments]
+      summary: Teleconsult join info — only opens 15 min before start and stays open 60 min after
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/ProfileHeader'
+      responses:
+        200: { description: roomUrl + isJoinable + minutesUntilJoinable }
+        403: { description: Not joinable yet or already closed }
+
+  /api/health-records:
+    get:
+      tags: [HealthRecords]
+      summary: List uploaded medical records (prescriptions, lab reports, imaging)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Paginated health records } }
+
+  /api/lab-results:
+    get:
+      tags: [Labs]
+      summary: List lab results for the active profile
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Lab results with biomarker, value, unit, flag } }
+    post:
+      tags: [Labs]
+      summary: Create a lab result manually
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Lab result created — flag auto-computed from reference range } }
+  /api/lab-results/upload:
+    post:
+      tags: [Labs]
+      summary: OCR a lab-report image and return draft biomarker rows for the user to confirm
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses: { 200: { description: Parsed biomarkers (review UI ingests) } }
+  /api/lab-results/trends:
+    get:
+      tags: [Labs]
+      summary: Time-series of one biomarker (for trend chart)
+      parameters:
+        - $ref: '#/components/parameters/ProfileHeader'
+        - in: query
+          name: biomarker
+          required: true
+          schema: { type: string, example: hba1c }
+      responses: { 200: { description: Array of {date, value} } }
+
+  /api/diabetes/glucose:
+    get:
+      tags: [Diabetes]
+      summary: List glucose readings (newest first, paginated)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Glucose readings } }
+    post:
+      tags: [Diabetes]
+      summary: Log a glucose reading with meal context
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Reading created } }
+  /api/diabetes/summary:
+    get:
+      tags: [Diabetes]
+      summary: Diabetes dashboard summary — TIR%, eA1c (Nathan), avg glucose, hypo/hyper counts
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Stats object } }
+  /api/diabetes/insulin:
+    get:
+      tags: [Diabetes]
+      summary: Insulin dose log
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Insulin doses } }
+    post:
+      tags: [Diabetes]
+      summary: Log an insulin dose
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Dose created } }
+
+  /api/foot-care:
+    get:
+      tags: [FootCare]
+      summary: Daily foot-check history (diabetic-care feature)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Foot checks } }
+    post:
+      tags: [FootCare]
+      summary: Submit today's foot-check (7-item checklist)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Check created — concernCount derived } }
+
+  /api/meals:
+    get:
+      tags: [Meals]
+      summary: Recent meal entries with auto-totaled carbs / kcal
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Meal entries } }
+    post:
+      tags: [Meals]
+      summary: Log a meal (items match local foods.json — Indian + global)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Meal entry created } }
+  /api/meals/foods:
+    get:
+      tags: [Meals]
+      summary: Searchable food database for the meal logger
+      responses: { 200: { description: Array of food items with carbs/kcal/protein/fat } }
+
+  /api/eco:
+    get:
+      tags: [Eco]
+      summary: List eco-footprint activity log
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Activities with emissions } }
+    post:
+      tags: [Eco]
+      summary: Log an eco-relevant activity (commute, food, energy)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: Activity created with kg-CO2e computed } }
+  /api/eco/summary:
+    get:
+      tags: [Eco]
+      summary: Weekly footprint summary vs Paris-aligned target
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Summary stats grouped by category } }
+
+  /api/routine:
+    get:
+      tags: [Routine]
+      summary: Current personalized routine plan for the active profile (generated from profile + metrics + meds + inputs)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Plan with goals, targets, schedule, tips, restrictions } }
+    post:
+      tags: [Routine]
+      summary: (Re)generate the routine plan after collecting inputs (goal, activity level, dietary preferences, schedule)
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 201: { description: New plan saved } }
+  /api/routine/checkin:
+    post:
+      tags: [Routine]
+      summary: Record today's per-item completion
+      parameters: [{ $ref: '#/components/parameters/ProfileHeader' }]
+      responses: { 200: { description: Check-in saved — completedRatio computed } }

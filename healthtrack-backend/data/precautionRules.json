@@ -1,0 +1,537 @@
+[
+  {
+    "id": "warfarin-nsaids",
+    "trigger": { "type": "medicine", "value": "warfarin" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Avoid NSAIDs while on warfarin",
+    "body": "NSAIDs (ibuprofen, diclofenac, naproxen, aspirin) sharply increase bleeding risk on warfarin.",
+    "watchFor": ["unusual bruising", "black or red stool", "blood in urine", "bleeding gums"],
+    "recommendation": "Use paracetamol for pain instead. Check with your doctor before starting any OTC medicine."
+  },
+  {
+    "id": "warfarin-leafy-greens",
+    "trigger": { "type": "medicine", "value": "warfarin" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Keep leafy greens consistent",
+    "body": "Vitamin K in leafy greens (spinach, kale, methi, broccoli) counteracts warfarin. Don't avoid them — just keep your intake roughly the same week to week.",
+    "watchFor": ["INR swings between visits"],
+    "recommendation": "Eat a fairly consistent amount; if you significantly change diet, retest INR within 1-2 weeks."
+  },
+  {
+    "id": "warfarin-supplements",
+    "trigger": { "type": "medicine", "value": "warfarin" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Watch supplements that thin blood",
+    "body": "Ginkgo, garlic supplements, high-dose fish oil, ginseng, and vitamin E can compound bleeding risk.",
+    "recommendation": "Don't start new supplements without telling your doctor."
+  },
+  {
+    "id": "warfarin-alcohol",
+    "trigger": { "type": "medicine", "value": "warfarin" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Limit alcohol",
+    "body": "Binge drinking destabilizes INR. Steady, light intake (1 drink/day) is generally tolerated; heavy or sporadic drinking is not.",
+    "recommendation": "Cap alcohol at 1 drink/day for women, 2 for men, and skip binges."
+  },
+
+  {
+    "id": "metformin-alcohol",
+    "trigger": { "type": "medicine", "value": "metformin" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Avoid heavy alcohol",
+    "body": "Heavy alcohol use raises the risk of lactic acidosis on metformin — a rare but serious complication.",
+    "watchFor": ["muscle pain", "deep fatigue", "shortness of breath", "abdominal pain"],
+    "recommendation": "Cap alcohol at 1-2 drinks/day and avoid binges."
+  },
+  {
+    "id": "metformin-contrast",
+    "trigger": { "type": "medicine", "value": "metformin" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Hold metformin around contrast scans",
+    "body": "Iodinated contrast for CT/angiography can stress the kidneys and trigger lactic acidosis when combined with metformin.",
+    "recommendation": "Tell the radiology team you're on metformin. They will typically hold it for 48 hours around the scan."
+  },
+  {
+    "id": "metformin-hydration",
+    "trigger": { "type": "medicine", "value": "metformin" },
+    "category": "lifestyle",
+    "severity": "info",
+    "title": "Stay hydrated",
+    "body": "Dehydration plus metformin raises kidney-stress risk. Take metformin with food to ease GI side effects.",
+    "recommendation": "Drink water through the day and take doses with meals."
+  },
+
+  {
+    "id": "statin-grapefruit",
+    "trigger": { "type": "medicine", "value": "atorvastatin" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Skip grapefruit",
+    "body": "Grapefruit inhibits the enzyme that clears atorvastatin, raising blood levels and muscle-damage risk.",
+    "recommendation": "Avoid grapefruit and grapefruit juice while on this medicine."
+  },
+  {
+    "id": "statin-muscle-pain",
+    "trigger": { "type": "medicine", "value": "atorvastatin" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Report new muscle pain",
+    "body": "Statins can rarely cause myopathy. Unexplained, persistent muscle aches — especially with dark-colored urine — need urgent evaluation.",
+    "watchFor": ["unexplained muscle pain or tenderness", "weakness", "dark/cola-coloured urine"],
+    "recommendation": "If symptoms appear, stop the statin and contact your doctor the same day."
+  },
+  {
+    "id": "simvastatin-grapefruit",
+    "trigger": { "type": "medicine", "value": "simvastatin" },
+    "category": "food",
+    "severity": "severe",
+    "title": "Avoid grapefruit",
+    "body": "Simvastatin is especially sensitive to grapefruit — drug levels can rise sharply.",
+    "recommendation": "Avoid grapefruit entirely or switch to a statin without this interaction."
+  },
+  {
+    "id": "simvastatin-muscle-pain",
+    "trigger": { "type": "medicine", "value": "simvastatin" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Report new muscle pain",
+    "body": "Statins can rarely cause myopathy.",
+    "watchFor": ["unexplained muscle pain", "weakness", "dark/cola urine"],
+    "recommendation": "Stop the statin and contact your doctor."
+  },
+  {
+    "id": "rosuvastatin-muscle-pain",
+    "trigger": { "type": "medicine", "value": "rosuvastatin" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Report new muscle pain",
+    "body": "Statins can rarely cause myopathy or rhabdomyolysis.",
+    "watchFor": ["unexplained muscle pain", "dark urine"],
+    "recommendation": "Stop the statin and contact your doctor if symptoms appear."
+  },
+
+  {
+    "id": "ace-potassium",
+    "trigger": { "type": "medicine", "value": "lisinopril" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Be careful with potassium",
+    "body": "ACE inhibitors raise blood potassium. Salt substitutes (often potassium chloride) and high-dose potassium supplements can push it dangerously high.",
+    "watchFor": ["muscle weakness", "irregular heartbeat", "numbness"],
+    "recommendation": "Don't use potassium-based salt substitutes without checking with your doctor."
+  },
+  {
+    "id": "ace-cough-angioedema",
+    "trigger": { "type": "medicine", "value": "lisinopril" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Watch for persistent dry cough or facial swelling",
+    "body": "A dry cough is a common side effect of ACE inhibitors. Rarely, swelling of face/lips/tongue (angioedema) can occur — this is an emergency.",
+    "watchFor": ["persistent dry cough", "swelling of face / lips / tongue"],
+    "recommendation": "Persistent cough — ask about switching to an ARB. Swelling — seek emergency care immediately."
+  },
+  {
+    "id": "ramipril-potassium",
+    "trigger": { "type": "medicine", "value": "ramipril" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Be careful with potassium",
+    "body": "ACE inhibitors raise blood potassium.",
+    "recommendation": "Avoid potassium-based salt substitutes; don't start potassium supplements without medical advice."
+  },
+  {
+    "id": "telmisartan-potassium",
+    "trigger": { "type": "medicine", "value": "telmisartan" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Be careful with potassium",
+    "body": "ARBs share the potassium-raising effect with ACE inhibitors.",
+    "recommendation": "Avoid potassium-based salt substitutes; don't start potassium supplements without medical advice."
+  },
+
+  {
+    "id": "beta-blocker-no-abrupt-stop",
+    "trigger": { "type": "medicine", "value": "metoprolol" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Do not stop suddenly",
+    "body": "Abruptly stopping beta blockers can trigger rebound hypertension, chest pain, or arrhythmia.",
+    "recommendation": "Always taper under medical guidance, even if you feel fine."
+  },
+  {
+    "id": "propranolol-no-abrupt-stop",
+    "trigger": { "type": "medicine", "value": "propranolol" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Do not stop suddenly",
+    "body": "Abrupt withdrawal can trigger rebound hypertension or chest pain.",
+    "recommendation": "Always taper under medical guidance."
+  },
+
+  {
+    "id": "levothyroxine-timing",
+    "trigger": { "type": "medicine", "value": "levothyroxine" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Separate from calcium, iron, and antacids",
+    "body": "Calcium supplements, iron, and antacids reduce levothyroxine absorption substantially.",
+    "recommendation": "Take levothyroxine first thing in the morning on an empty stomach. Wait at least 4 hours before calcium or iron."
+  },
+
+  {
+    "id": "sulfonylurea-meals",
+    "trigger": { "type": "medicine", "value": "glimepiride" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Don't skip meals",
+    "body": "Sulfonylureas like glimepiride / glipizide can cause hypoglycemia if you skip a meal after dosing.",
+    "watchFor": ["sweating", "shakiness", "confusion", "intense hunger"],
+    "recommendation": "Eat within 30 min of your dose; carry quick sugar (glucose tabs, fruit juice) when out."
+  },
+  {
+    "id": "glipizide-meals",
+    "trigger": { "type": "medicine", "value": "glipizide" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Don't skip meals",
+    "body": "Sulfonylureas can cause hypoglycemia on an empty stomach.",
+    "recommendation": "Eat within 30 min of your dose."
+  },
+
+  {
+    "id": "ssri-startup",
+    "trigger": { "type": "medicine", "value": "fluoxetine" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Mood may dip in the first 2 weeks",
+    "body": "SSRIs can temporarily increase anxiety, agitation, or even suicidal thoughts in the first 1-2 weeks before benefits emerge.",
+    "watchFor": ["worsening anxiety", "agitation", "suicidal thoughts"],
+    "recommendation": "Have a trusted contact aware and reach out to your doctor early if anything alarming."
+  },
+  {
+    "id": "sertraline-startup",
+    "trigger": { "type": "medicine", "value": "sertraline" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Mood may dip in the first 2 weeks",
+    "body": "SSRIs can temporarily increase anxiety or agitation in the first 1-2 weeks.",
+    "recommendation": "Tell your doctor about any worsening symptoms early."
+  },
+  {
+    "id": "ssri-no-abrupt-stop",
+    "trigger": { "type": "medicine", "value": "fluoxetine" },
+    "category": "medication",
+    "severity": "moderate",
+    "title": "Don't stop SSRIs suddenly",
+    "body": "Abrupt discontinuation causes withdrawal — dizziness, electric-shock sensations, flu-like symptoms.",
+    "recommendation": "Taper under medical guidance."
+  },
+
+  {
+    "id": "tramadol-no-alcohol",
+    "trigger": { "type": "medicine", "value": "tramadol" },
+    "category": "lifestyle",
+    "severity": "severe",
+    "title": "Avoid alcohol",
+    "body": "Tramadol with alcohol raises risk of seizures and respiratory depression.",
+    "recommendation": "Don't drink while on tramadol; tell your doctor about all sedating meds."
+  },
+
+  {
+    "id": "alprazolam-sedation",
+    "trigger": { "type": "medicine", "value": "alprazolam" },
+    "category": "lifestyle",
+    "severity": "severe",
+    "title": "No alcohol, no driving until you know your response",
+    "body": "Benzodiazepines + alcohol cause profound sedation and respiratory depression.",
+    "recommendation": "Use the lowest effective dose for the shortest time; never combine with alcohol."
+  },
+
+  {
+    "id": "ciprofloxacin-tendons",
+    "trigger": { "type": "medicine", "value": "ciprofloxacin" },
+    "category": "symptoms-to-watch",
+    "severity": "moderate",
+    "title": "Watch for tendon pain",
+    "body": "Fluoroquinolones can rarely rupture tendons, especially the Achilles.",
+    "watchFor": ["new tendon pain or swelling, especially in the heel"],
+    "recommendation": "Stop the antibiotic and contact your doctor immediately if tendon pain develops."
+  },
+  {
+    "id": "ciprofloxacin-dairy",
+    "trigger": { "type": "medicine", "value": "ciprofloxacin" },
+    "category": "food",
+    "severity": "info",
+    "title": "Don't take with dairy or iron",
+    "body": "Calcium and iron bind ciprofloxacin and reduce absorption.",
+    "recommendation": "Take 2 hours before or 6 hours after dairy, calcium, or iron supplements."
+  },
+
+  {
+    "id": "diabetes-low-gi",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "food",
+    "severity": "info",
+    "title": "Favour low-GI carbs",
+    "body": "Whole grains, dal, oats, beans, fruits with skin, and non-starchy vegetables raise glucose more gently than refined carbs.",
+    "recommendation": "Pair carbs with protein or fat to slow the rise (apple + peanut butter, roti + dal)."
+  },
+  {
+    "id": "diabetes-foot-inspection",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "monitoring",
+    "severity": "moderate",
+    "title": "Inspect your feet daily",
+    "body": "Neuropathy and poor circulation mean small wounds can escalate quickly without you feeling them.",
+    "watchFor": ["cuts", "blisters", "color change", "ulcers", "numbness"],
+    "recommendation": "Use the Foot Care card on the Diabetes page to log daily checks."
+  },
+  {
+    "id": "diabetes-eye-exam",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "monitoring",
+    "severity": "moderate",
+    "title": "Dilated eye exam every year",
+    "body": "Diabetic retinopathy is one of the leading causes of preventable blindness. Early changes are silent.",
+    "recommendation": "Book an annual eye exam with an ophthalmologist."
+  },
+  {
+    "id": "diabetes-hba1c-schedule",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "monitoring",
+    "severity": "info",
+    "title": "HbA1c every 3-6 months",
+    "body": "Tighter monitoring detects drift before symptoms appear.",
+    "recommendation": "Quarterly if not at target, twice yearly if well controlled."
+  },
+  {
+    "id": "diabetes-walk-after-meals",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "lifestyle",
+    "severity": "info",
+    "title": "Walk 10-15 min after meals",
+    "body": "Post-meal walking blunts the glucose spike noticeably.",
+    "recommendation": "Build it into your daily rhythm."
+  },
+  {
+    "id": "diabetes-no-barefoot",
+    "trigger": { "type": "condition", "value": "diabetes" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Don't go barefoot",
+    "body": "A small unnoticed cut on a numb foot can become a serious ulcer.",
+    "recommendation": "Wear well-fitted shoes even at home; check shoes for pebbles before wearing."
+  },
+
+  {
+    "id": "hypertension-sodium",
+    "trigger": { "type": "condition", "value": "hypertension" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Cut sodium under 1500 mg/day",
+    "body": "Papad, pickles, namkeen, packaged soups, and instant noodles are the biggest culprits in Indian diets.",
+    "recommendation": "Cook fresh at home; check labels; skip the salt shaker at the table."
+  },
+  {
+    "id": "hypertension-dash",
+    "trigger": { "type": "condition", "value": "hypertension" },
+    "category": "food",
+    "severity": "info",
+    "title": "Adopt the DASH pattern",
+    "body": "Heavy on vegetables, fruits, whole grains, low-fat dairy; light on red meat and sweets. Drops BP by ~10/5 mmHg in trials.",
+    "recommendation": "Aim for 5+ servings of fruits/veggies daily."
+  },
+  {
+    "id": "hypertension-home-bp",
+    "trigger": { "type": "condition", "value": "hypertension" },
+    "category": "monitoring",
+    "severity": "info",
+    "title": "Home BP twice weekly",
+    "body": "Home readings are more reliable than office checks. Track them on the Health Metrics page.",
+    "recommendation": "Two readings, 5 min apart, same time of day, sitting quietly for 5 min first."
+  },
+  {
+    "id": "hypertension-crisis-symptoms",
+    "trigger": { "type": "condition", "value": "hypertension" },
+    "category": "symptoms-to-watch",
+    "severity": "severe",
+    "title": "Crisis-range symptoms — act fast",
+    "body": "Severe headache, vision changes, chest pain, breathlessness, or numbness with a BP > 180/120 is a hypertensive emergency.",
+    "watchFor": ["severe headache", "vision changes", "chest pain", "shortness of breath"],
+    "recommendation": "Go to the nearest ER immediately."
+  },
+
+  {
+    "id": "high-cholesterol-saturated-fat",
+    "trigger": { "type": "condition", "value": "high-cholesterol" },
+    "category": "food",
+    "severity": "info",
+    "title": "Cut saturated fat, add soluble fiber",
+    "body": "Less ghee/butter/red meat, more oats, beans, citrus, apples — soluble fiber binds cholesterol in the gut.",
+    "recommendation": "Aim for 25-30 g fiber/day and swap saturated fats for olive/mustard oil."
+  },
+  {
+    "id": "high-cholesterol-omega3",
+    "trigger": { "type": "condition", "value": "high-cholesterol" },
+    "category": "food",
+    "severity": "info",
+    "title": "Fatty fish 2× a week",
+    "body": "Omega-3s lower triglycerides and reduce cardiac events.",
+    "recommendation": "Salmon, mackerel, sardines, or 1 g/day fish-oil supplement if you don't eat fish."
+  },
+
+  {
+    "id": "kidney-nsaids",
+    "trigger": { "type": "condition", "value": "kidney-impairment" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Avoid NSAIDs",
+    "body": "Ibuprofen, diclofenac, naproxen are filtered by the kidneys and can accelerate decline.",
+    "recommendation": "Use paracetamol for pain. Check with your nephrologist before any new medicine."
+  },
+  {
+    "id": "kidney-contrast",
+    "trigger": { "type": "condition", "value": "kidney-impairment" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Tell radiology about kidney function",
+    "body": "Iodinated contrast can trigger contrast-induced nephropathy in impaired kidneys.",
+    "recommendation": "Always mention your kidney status before CT scans, angiograms."
+  },
+
+  {
+    "id": "pregnancy-meds-avoid",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "medication",
+    "severity": "severe",
+    "title": "Several medicines are unsafe in pregnancy",
+    "body": "ACE inhibitors (lisinopril/ramipril/enalapril), ARBs (telmisartan/losartan), statins, isotretinoin (acne), warfarin, methotrexate, and NSAIDs (especially in the 3rd trimester) are teratogenic or risky.",
+    "recommendation": "Tell every prescriber you're pregnant. Don't take ANY new medicine — including OTC — without medical review."
+  },
+  {
+    "id": "pregnancy-fish",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Skip high-mercury fish",
+    "body": "King mackerel, swordfish, shark, and large tuna accumulate mercury that harms the developing brain.",
+    "recommendation": "Stick to salmon, sardines, small tuna, and pomfret (≤340 g/week total fish)."
+  },
+  {
+    "id": "pregnancy-raw-foods",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "food",
+    "severity": "severe",
+    "title": "Avoid raw and unpasteurized foods",
+    "body": "Raw fish (sushi), undercooked meat, unpasteurized cheese, raw eggs, and deli/cold cuts carry listeriosis / toxoplasmosis risk.",
+    "recommendation": "Cook all meats thoroughly; choose pasteurized dairy; skip salads from buffets."
+  },
+  {
+    "id": "pregnancy-caffeine",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "food",
+    "severity": "moderate",
+    "title": "Limit caffeine to 200 mg/day",
+    "body": "That's roughly one large coffee, or two cups of tea. Higher intake is linked with miscarriage and low birth weight.",
+    "recommendation": "Switch to decaf or herbal tea for additional cups."
+  },
+  {
+    "id": "pregnancy-alcohol",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "lifestyle",
+    "severity": "severe",
+    "title": "No alcohol at any stage",
+    "body": "There is no known safe amount of alcohol in pregnancy. Fetal alcohol spectrum disorders are entirely preventable by abstinence.",
+    "recommendation": "Skip alcohol entirely until you've finished breastfeeding."
+  },
+  {
+    "id": "pregnancy-hot-bath",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Skip hot tubs and saunas",
+    "body": "Core temperature > 39 °C in the first trimester is linked with neural tube defects.",
+    "recommendation": "Warm baths fine; avoid prolonged hot tubs, saunas, steam rooms."
+  },
+  {
+    "id": "pregnancy-prenatal",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "monitoring",
+    "severity": "moderate",
+    "title": "Take folic acid + iron",
+    "body": "Folic acid (400-800 mcg/day) reduces neural tube defects. Iron prevents anemia, which is common in Indian pregnancies.",
+    "recommendation": "Standard prenatal vitamins cover this. Start as soon as planning conception."
+  },
+  {
+    "id": "pregnancy-warning-signs",
+    "trigger": { "type": "lifeStage", "value": "pregnant" },
+    "category": "symptoms-to-watch",
+    "severity": "severe",
+    "title": "Emergency warning signs",
+    "body": "Severe headache, vision changes, severe abdominal pain, vaginal bleeding, reduced fetal movement, or sudden swelling need urgent attention.",
+    "watchFor": ["severe headache", "vision changes", "severe abdominal pain", "vaginal bleeding", "reduced fetal movement"],
+    "recommendation": "Go to your obstetrician or the nearest maternity hospital immediately."
+  },
+
+  {
+    "id": "breastfeeding-meds",
+    "trigger": { "type": "lifeStage", "value": "breastfeeding" },
+    "category": "medication",
+    "severity": "moderate",
+    "title": "Some medicines pass into breast milk",
+    "body": "Lithium, retinoids, ergot derivatives, and most chemotherapy are not safe while breastfeeding. Many common drugs are fine — verify each one.",
+    "recommendation": "Use the LactMed database or check with your pediatrician before any new medicine."
+  },
+  {
+    "id": "breastfeeding-hydration",
+    "trigger": { "type": "lifeStage", "value": "breastfeeding" },
+    "category": "lifestyle",
+    "severity": "info",
+    "title": "Extra hydration and calories",
+    "body": "Breastfeeding burns ~500 kcal/day extra. Underfueling reduces supply.",
+    "recommendation": "Add a glass of water with each feed and a healthy snack between meals."
+  },
+  {
+    "id": "breastfeeding-caffeine",
+    "trigger": { "type": "lifeStage", "value": "breastfeeding" },
+    "category": "food",
+    "severity": "info",
+    "title": "Moderate caffeine is OK",
+    "body": "Caffeine in breast milk peaks 1-2 hours after intake. Up to 300 mg/day (2-3 cups of coffee) is generally tolerated.",
+    "recommendation": "Watch your baby's sleep and fussiness if you're a heavy coffee drinker."
+  },
+
+  {
+    "id": "elderly-falls",
+    "trigger": { "type": "lifeStage", "value": "elderly" },
+    "category": "lifestyle",
+    "severity": "moderate",
+    "title": "Fall prevention",
+    "body": "Falls are the leading cause of injury in adults over 65. Long-acting benzodiazepines, blood pressure medicines, and alcohol all raise risk.",
+    "recommendation": "Remove rugs, add bathroom grab bars, keep nightlights on; review meds annually with the doctor."
+  },
+  {
+    "id": "elderly-polypharmacy",
+    "trigger": { "type": "lifeStage", "value": "elderly" },
+    "category": "medication",
+    "severity": "info",
+    "title": "Annual medication review",
+    "body": "Older adults often accumulate prescriptions across specialists. Each new medicine raises the chance of interactions and side effects.",
+    "recommendation": "Once a year, take your full medicine list to your GP for a 'deprescribing' review."
+  },
+  {
+    "id": "elderly-bone-health",
+    "trigger": { "type": "lifeStage", "value": "elderly" },
+    "category": "monitoring",
+    "severity": "info",
+    "title": "Bone density screening",
+    "body": "Osteoporosis is silent until a fracture. Postmenopausal women and men over 70 should consider a DEXA scan.",
+    "recommendation": "Ask your doctor about a DEXA scan; supplement vitamin D and calcium if deficient."
+  }
+]

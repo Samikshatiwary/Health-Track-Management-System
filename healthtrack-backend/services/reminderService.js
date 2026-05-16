@@ -2,7 +2,37 @@ const cron = require('node-cron');
 const Medicine = require('../models/Medicine');
 const Appointment = require('../models/Appointment');
 const sendEmail = require('./emailService');
-const User = require('../models/User');
+
+// Resolve the recipients for a profile-scoped reminder:
+// the profile owner + every caregiver share. View-only shares are skipped.
+const recipientsForProfile = (profile) => {
+  if (!profile) return [];
+  const recipients = [];
+  if (profile.account) {
+    recipients.push({
+      email: profile.account.email,
+      name: profile.account.name,
+      relation: 'self',
+    });
+  }
+  for (const share of profile.sharedWith || []) {
+    if (share.role !== 'caregiver' || !share.user) continue;
+    recipients.push({
+      email: share.user.email,
+      name: share.user.name,
+      relation: 'caregiver',
+    });
+  }
+  return recipients;
+};
+
+const populateProfileRecipients = (path) => ({
+  path,
+  populate: [
+    { path: 'account', select: 'name email' },
+    { path: 'sharedWith.user', select: 'name email' },
+  ],
+});
 
 // send medicine reminders
 const sendMedicineReminders = async () => {
@@ -12,42 +42,51 @@ const sendMedicineReminders = async () => {
       now.getMinutes()
     ).padStart(2, '0')}`;
 
-    // find medicines that need reminders
     const medicines = await Medicine.find({
       isActive: true,
       reminderEnabled: true,
       timings: currentTime,
-    }).populate('user', 'name email');
+    }).populate(populateProfileRecipients('profile'));
 
     for (const medicine of medicines) {
-      try {
-        await sendEmail({
-          email: medicine.user.email,
-          subject: 'Medicine Reminder - HealthTrack',
-          html: `
-            <h2>Medicine Reminder</h2>
-            <p>Hi ${medicine.user.name},</p>
-            <p>This is a reminder to take your medicine:</p>
-            <ul>
-              <li><strong>Medicine:</strong> ${medicine.name}</li>
-              <li><strong>Dosage:</strong> ${medicine.dosage}</li>
-              <li><strong>Time:</strong> ${currentTime}</li>
-              ${
-                medicine.instructions
-                  ? `<li><strong>Instructions:</strong> ${medicine.instructions}</li>`
-                  : ''
-              }
-            </ul>
-            <p>Stay healthy!</p>
-            <p>- HealthTrack Team</p>
-          `,
-        });
-        console.log(`Medicine reminder sent to ${medicine.user.email}`);
-      } catch (error) {
-        console.error(
-          `Failed to send medicine reminder to ${medicine.user.email}:`,
-          error
-        );
+      const patientName = medicine.profile?.name || 'the patient';
+      const recipients = recipientsForProfile(medicine.profile);
+
+      for (const recipient of recipients) {
+        try {
+          const greeting =
+            recipient.relation === 'caregiver'
+              ? `Hi ${recipient.name}, this is a reminder for ${patientName}'s medicine.`
+              : `Hi ${recipient.name}, this is a reminder to take your medicine.`;
+
+          await sendEmail({
+            email: recipient.email,
+            subject: `Medicine Reminder - ${patientName}`,
+            html: `
+              <h2>Medicine Reminder</h2>
+              <p>${greeting}</p>
+              <ul>
+                <li><strong>Medicine:</strong> ${medicine.name}</li>
+                <li><strong>Dosage:</strong> ${medicine.dosage}</li>
+                <li><strong>Time:</strong> ${currentTime}</li>
+                ${
+                  medicine.instructions
+                    ? `<li><strong>Instructions:</strong> ${medicine.instructions}</li>`
+                    : ''
+                }
+              </ul>
+              <p>- HealthTrack Team</p>
+            `,
+          });
+          console.log(
+            `Medicine reminder sent to ${recipient.email} for ${patientName}`
+          );
+        } catch (error) {
+          console.error(
+            `Failed to send medicine reminder to ${recipient.email}:`,
+            error
+          );
+        }
       }
     }
   } catch (error) {
@@ -65,54 +104,62 @@ const sendAppointmentReminders = async () => {
     const dayAfterTomorrow = new Date(tomorrow);
     dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 1);
 
-    // find appointments scheduled for tomorrow that haven't been reminded
     const appointments = await Appointment.find({
-      appointmentDate: {
-        $gte: tomorrow,
-        $lt: dayAfterTomorrow,
-      },
+      appointmentDate: { $gte: tomorrow, $lt: dayAfterTomorrow },
       status: 'scheduled',
       reminderSent: false,
-    }).populate('user', 'name email');
+    }).populate(populateProfileRecipients('profile'));
 
     for (const appointment of appointments) {
-      try {
-        await sendEmail({
-          email: appointment.user.email,
-          subject: 'Appointment Reminder - HealthTrack',
-          html: `
-            <h2>Appointment Reminder</h2>
-            <p>Hi ${appointment.user.name},</p>
-            <p>This is a reminder about your upcoming appointment:</p>
-            <ul>
-              <li><strong>Doctor:</strong> ${appointment.doctorName}</li>
-              <li><strong>Specialty:</strong> ${appointment.specialty}</li>
-              <li><strong>Date:</strong> ${new Date(
-                appointment.appointmentDate
-              ).toLocaleDateString()}</li>
-              <li><strong>Time:</strong> ${appointment.appointmentTime}</li>
-              <li><strong>Type:</strong> ${appointment.type}</li>
-            </ul>
-            ${
-              appointment.meetingLink
-                ? `<p><strong>Meeting Link:</strong> <a href="${appointment.meetingLink}">${appointment.meetingLink}</a></p>`
-                : ''
-            }
-            <p>Please be on time!</p>
-            <p>- HealthTrack Team</p>
-          `,
-        });
+      const patientName = appointment.profile?.name || 'the patient';
+      const recipients = recipientsForProfile(appointment.profile);
+      let anySent = false;
 
-        // mark reminder as sent
+      for (const recipient of recipients) {
+        try {
+          const greeting =
+            recipient.relation === 'caregiver'
+              ? `Hi ${recipient.name}, this is a reminder about ${patientName}'s upcoming appointment.`
+              : `Hi ${recipient.name}, this is a reminder about your upcoming appointment.`;
+
+          await sendEmail({
+            email: recipient.email,
+            subject: `Appointment Reminder - ${patientName}`,
+            html: `
+              <h2>Appointment Reminder</h2>
+              <p>${greeting}</p>
+              <ul>
+                <li><strong>Doctor:</strong> ${appointment.doctorName}</li>
+                <li><strong>Specialty:</strong> ${appointment.specialty}</li>
+                <li><strong>Date:</strong> ${new Date(
+                  appointment.appointmentDate
+                ).toLocaleDateString()}</li>
+                <li><strong>Time:</strong> ${appointment.appointmentTime}</li>
+                <li><strong>Type:</strong> ${appointment.type}</li>
+              </ul>
+              ${
+                appointment.meetingLink
+                  ? `<p><strong>Meeting Link:</strong> <a href="${appointment.meetingLink}">${appointment.meetingLink}</a></p>`
+                  : ''
+              }
+              <p>- HealthTrack Team</p>
+            `,
+          });
+          anySent = true;
+          console.log(
+            `Appointment reminder sent to ${recipient.email} for ${patientName}`
+          );
+        } catch (error) {
+          console.error(
+            `Failed to send appointment reminder to ${recipient.email}:`,
+            error
+          );
+        }
+      }
+
+      if (anySent) {
         appointment.reminderSent = true;
         await appointment.save();
-
-        console.log(`Appointment reminder sent to ${appointment.user.email}`);
-      } catch (error) {
-        console.error(
-          `Failed to send appointment reminder to ${appointment.user.email}:`,
-          error
-        );
       }
     }
   } catch (error) {

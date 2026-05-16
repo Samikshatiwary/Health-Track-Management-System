@@ -6,6 +6,14 @@ import {
   FiPackage,
   FiCalendar,
   FiFolder,
+  FiUsers,
+  FiTrendingUp,
+  FiDroplet,
+  FiFileText,
+  FiGlobe,
+  FiTarget,
+  FiSearch,
+  FiShield,
   FiX,
 } from 'react-icons/fi';
 import { useUIStore } from '@/store';
@@ -21,6 +29,21 @@ const Sidebar = () => {
       icon: FiHome,
     },
     {
+      name: 'Health Report',
+      path: '/health-report',
+      icon: FiFileText,
+    },
+    {
+      name: 'My Routine',
+      path: '/routine',
+      icon: FiTarget,
+    },
+    {
+      name: 'Precautions',
+      path: '/precautions',
+      icon: FiShield,
+    },
+    {
       name: 'Health Metrics',
       path: '/health-metrics',
       icon: FiActivity,
@@ -31,6 +54,11 @@ const Sidebar = () => {
       icon: FiPackage,
     },
     {
+      name: 'Find a doctor',
+      path: '/doctors',
+      icon: FiSearch,
+    },
+    {
       name: 'Appointments',
       path: '/appointments',
       icon: FiCalendar,
@@ -39,6 +67,26 @@ const Sidebar = () => {
       name: 'Health Records',
       path: '/health-records',
       icon: FiFolder,
+    },
+    {
+      name: 'Lab Results',
+      path: '/lab-results',
+      icon: FiTrendingUp,
+    },
+    {
+      name: 'Diabetes',
+      path: '/diabetes',
+      icon: FiDroplet,
+    },
+    {
+      name: 'Eco footprint',
+      path: '/eco',
+      icon: FiGlobe,
+    },
+    {
+      name: 'Family',
+      path: '/family',
+      icon: FiUsers,
     },
   ];
 

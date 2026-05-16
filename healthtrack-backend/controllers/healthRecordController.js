@@ -1,5 +1,6 @@
 const HealthRecord = require('../models/HealthRecord');
 const cloudinary = require('../config/cloudinary');
+const paginate = require('../utils/paginate');
 
 
 exports.createHealthRecord = async (req, res) => {
@@ -28,6 +29,7 @@ exports.createHealthRecord = async (req, res) => {
     }
 
     const healthRecord = await HealthRecord.create({
+      profile: req.profile._id,
       user: req.user._id,
       title,
       type,
@@ -54,9 +56,9 @@ exports.createHealthRecord = async (req, res) => {
 
 exports.getHealthRecords = async (req, res) => {
   try {
-    const { type, startDate, endDate, search } = req.query;
+    const { type, startDate, endDate, search, page, limit } = req.query;
 
-    let query = { user: req.user._id };
+    let query = { profile: req.profile._id };
 
     if (type) {
       query.type = type;
@@ -76,12 +78,17 @@ exports.getHealthRecords = async (req, res) => {
       ];
     }
 
-    const healthRecords = await HealthRecord.find(query).sort({ date: -1 });
+    const { items, pagination } = await paginate(HealthRecord, query, {
+      page,
+      limit,
+      sort: { date: -1 },
+    });
 
     res.json({
       success: true,
-      count: healthRecords.length,
-      data: healthRecords,
+      count: items.length,
+      pagination,
+      data: items,
     });
   } catch (error) {
     res.status(500).json({
@@ -96,7 +103,7 @@ exports.getHealthRecord = async (req, res) => {
   try {
     const healthRecord = await HealthRecord.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthRecord) {
@@ -123,7 +130,7 @@ exports.updateHealthRecord = async (req, res) => {
   try {
     let healthRecord = await HealthRecord.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthRecord) {
@@ -184,7 +191,7 @@ exports.deleteHealthRecord = async (req, res) => {
   try {
     const healthRecord = await HealthRecord.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthRecord) {
@@ -230,7 +237,7 @@ exports.deleteFile = async (req, res) => {
   try {
     const healthRecord = await HealthRecord.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthRecord) {
@@ -282,15 +289,19 @@ exports.deleteFile = async (req, res) => {
 
 exports.getHealthRecordsByType = async (req, res) => {
   try {
-    const healthRecords = await HealthRecord.find({
-      user: req.user._id,
-      type: req.params.type,
-    }).sort({ date: -1 });
+    const { page, limit } = req.query;
+
+    const { items, pagination } = await paginate(
+      HealthRecord,
+      { profile: req.profile._id, type: req.params.type },
+      { page, limit, sort: { date: -1 } }
+    );
 
     res.json({
       success: true,
-      count: healthRecords.length,
-      data: healthRecords,
+      count: items.length,
+      pagination,
+      data: items,
     });
   } catch (error) {
     res.status(500).json({

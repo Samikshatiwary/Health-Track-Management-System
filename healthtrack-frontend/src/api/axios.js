@@ -12,18 +12,29 @@ const axiosInstance = axios.create({
   timeout: 10000, 
 });
 
-// Request interceptor - Add token to all requests
+// Routes for which the active profile must NOT be auto-attached.
+// These either operate on the user/profile record itself or are unauthenticated.
+const PROFILE_AGNOSTIC_PREFIXES = ['/auth', '/profiles'];
+
+// Request interceptor — attach JWT and active profile id to every API call.
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    const activeProfileId = localStorage.getItem('activeProfileId');
+    const skipProfile = PROFILE_AGNOSTIC_PREFIXES.some((prefix) =>
+      (config.url || '').startsWith(prefix)
+    );
+    if (activeProfileId && !skipProfile) {
+      config.headers['X-Profile-Id'] = activeProfileId;
+    }
+
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // Response interceptor - Handle errors globally
@@ -38,13 +49,28 @@ axiosInstance.interceptors.response.use(
       const { status, data } = error.response;
 
       switch (status) {
-        case 401:
-          // unauthorized clear token and redirect to login
+        case 401: {
+          // Unauthorized — wipe ALL persisted auth/profile state, not just the
+          // token. Leaving the persisted `isAuthenticated: true` behind makes
+          // PublicRoute bounce /login → /dashboard, which 401s again and
+          // hard-reloads back to /login: an infinite redirect loop.
           localStorage.removeItem('token');
           localStorage.removeItem('user');
-          toast.error('Session expired. Please login again.');
-          window.location.href = '/login';
+          localStorage.removeItem('auth-storage');
+          localStorage.removeItem('profile-storage');
+          localStorage.removeItem('activeProfileId');
+
+          // Only redirect (and toast) if we're not already on an auth page,
+          // so a 401 from a login attempt doesn't reload the loop.
+          const onAuthPage = ['/login', '/register'].includes(
+            window.location.pathname
+          );
+          if (!onAuthPage) {
+            toast.error('Session expired. Please login again.');
+            window.location.replace('/login');
+          }
           break;
+        }
 
         case 403:
           toast.error('You do not have permission to perform this action.');

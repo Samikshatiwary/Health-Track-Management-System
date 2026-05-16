@@ -1,0 +1,306 @@
+[
+  {
+    "a": "warfarin",
+    "b": "aspirin",
+    "severity": "severe",
+    "description": "Combined use significantly increases the risk of bleeding. Avoid unless prescribed for a specific cardiac indication and monitored closely."
+  },
+  {
+    "a": "warfarin",
+    "b": "ibuprofen",
+    "severity": "severe",
+    "description": "NSAIDs increase bleeding risk on warfarin. Use paracetamol for pain relief instead."
+  },
+  {
+    "a": "warfarin",
+    "b": "naproxen",
+    "severity": "severe",
+    "description": "NSAIDs increase bleeding risk on warfarin. Use paracetamol for pain relief instead."
+  },
+  {
+    "a": "warfarin",
+    "b": "diclofenac",
+    "severity": "severe",
+    "description": "NSAIDs increase bleeding risk on warfarin. Use paracetamol for pain relief instead."
+  },
+  {
+    "a": "warfarin",
+    "b": "ciprofloxacin",
+    "severity": "moderate",
+    "description": "Ciprofloxacin can raise INR and increase bleeding risk. Monitor INR closely if combined."
+  },
+  {
+    "a": "warfarin",
+    "b": "amiodarone",
+    "severity": "severe",
+    "description": "Amiodarone significantly increases warfarin levels. Warfarin dose typically needs to be reduced by 30–50% with INR monitoring."
+  },
+  {
+    "a": "warfarin",
+    "b": "fluconazole",
+    "severity": "severe",
+    "description": "Fluconazole substantially increases warfarin effect. Monitor INR closely or avoid combination."
+  },
+
+  {
+    "a": "aspirin",
+    "b": "ibuprofen",
+    "severity": "moderate",
+    "description": "Ibuprofen can blunt aspirin's cardioprotective effect. Take aspirin at least 30 min before ibuprofen, or 8 hours after."
+  },
+  {
+    "a": "aspirin",
+    "b": "clopidogrel",
+    "severity": "moderate",
+    "description": "Combined antiplatelet therapy increases bleeding risk. Use only when specifically prescribed (e.g., post-stent)."
+  },
+  {
+    "a": "aspirin",
+    "b": "methotrexate",
+    "severity": "severe",
+    "description": "Aspirin reduces methotrexate clearance, increasing toxicity. Avoid the combination."
+  },
+
+  {
+    "a": "ibuprofen",
+    "b": "naproxen",
+    "severity": "moderate",
+    "description": "Combining two NSAIDs sharply increases GI bleeding and kidney injury risk without added pain relief."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "lisinopril",
+    "severity": "moderate",
+    "description": "NSAIDs can reduce blood pressure control on ACE inhibitors and increase risk of kidney injury."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "ramipril",
+    "severity": "moderate",
+    "description": "NSAIDs can reduce blood pressure control on ACE inhibitors and increase risk of kidney injury."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "enalapril",
+    "severity": "moderate",
+    "description": "NSAIDs can reduce blood pressure control on ACE inhibitors and increase risk of kidney injury."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "telmisartan",
+    "severity": "moderate",
+    "description": "NSAIDs reduce the antihypertensive effect of ARBs and may worsen kidney function."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "losartan",
+    "severity": "moderate",
+    "description": "NSAIDs reduce the antihypertensive effect of ARBs and may worsen kidney function."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "furosemide",
+    "severity": "moderate",
+    "description": "NSAIDs blunt the diuretic effect of furosemide and may cause sodium retention or kidney injury."
+  },
+  {
+    "a": "ibuprofen",
+    "b": "metformin",
+    "severity": "minor",
+    "description": "NSAIDs can rarely worsen renal function in patients on metformin, raising risk of lactic acidosis. Stay hydrated and monitor kidney function."
+  },
+
+  {
+    "a": "lisinopril",
+    "b": "spironolactone",
+    "severity": "moderate",
+    "description": "Combination raises risk of hyperkalemia. Monitor serum potassium and kidney function."
+  },
+  {
+    "a": "ramipril",
+    "b": "spironolactone",
+    "severity": "moderate",
+    "description": "Combination raises risk of hyperkalemia. Monitor serum potassium and kidney function."
+  },
+  {
+    "a": "telmisartan",
+    "b": "spironolactone",
+    "severity": "moderate",
+    "description": "Combination raises risk of hyperkalemia. Monitor serum potassium and kidney function."
+  },
+  {
+    "a": "lisinopril",
+    "b": "potassium chloride",
+    "severity": "severe",
+    "description": "Potassium supplementation with ACE inhibitors can cause dangerous hyperkalemia. Avoid unless directed by a clinician."
+  },
+
+  {
+    "a": "atorvastatin",
+    "b": "clarithromycin",
+    "severity": "severe",
+    "description": "Macrolides sharply raise statin levels, increasing risk of myopathy and rhabdomyolysis. Hold statin during course or switch antibiotic."
+  },
+  {
+    "a": "atorvastatin",
+    "b": "erythromycin",
+    "severity": "severe",
+    "description": "Macrolides sharply raise statin levels, increasing risk of myopathy. Hold statin during course or switch antibiotic."
+  },
+  {
+    "a": "simvastatin",
+    "b": "clarithromycin",
+    "severity": "severe",
+    "description": "Macrolides sharply raise statin levels, increasing risk of myopathy and rhabdomyolysis."
+  },
+  {
+    "a": "simvastatin",
+    "b": "amiodarone",
+    "severity": "severe",
+    "description": "Amiodarone increases simvastatin exposure. Limit simvastatin to 20 mg/day or switch statin."
+  },
+  {
+    "a": "atorvastatin",
+    "b": "grapefruit",
+    "severity": "moderate",
+    "description": "Grapefruit increases statin levels. Avoid grapefruit juice or limit intake."
+  },
+
+  {
+    "a": "metformin",
+    "b": "alcohol",
+    "severity": "moderate",
+    "description": "Heavy alcohol use raises the risk of lactic acidosis on metformin. Limit alcohol intake."
+  },
+  {
+    "a": "metformin",
+    "b": "iodinated contrast",
+    "severity": "severe",
+    "description": "Hold metformin around iodinated contrast imaging to reduce risk of contrast-induced kidney injury and lactic acidosis."
+  },
+  {
+    "a": "glipizide",
+    "b": "alcohol",
+    "severity": "moderate",
+    "description": "Alcohol increases the risk and severity of hypoglycemia with sulfonylureas."
+  },
+  {
+    "a": "glimepiride",
+    "b": "alcohol",
+    "severity": "moderate",
+    "description": "Alcohol increases the risk and severity of hypoglycemia with sulfonylureas."
+  },
+  {
+    "a": "insulin",
+    "b": "propranolol",
+    "severity": "moderate",
+    "description": "Non-selective beta blockers can mask early hypoglycemia symptoms (tachycardia, tremor) in insulin users."
+  },
+
+  {
+    "a": "fluoxetine",
+    "b": "tramadol",
+    "severity": "severe",
+    "description": "Combination raises risk of serotonin syndrome and seizures. Avoid or use under close supervision."
+  },
+  {
+    "a": "sertraline",
+    "b": "tramadol",
+    "severity": "severe",
+    "description": "Combination raises risk of serotonin syndrome and seizures. Avoid or use under close supervision."
+  },
+  {
+    "a": "fluoxetine",
+    "b": "linezolid",
+    "severity": "severe",
+    "description": "Risk of serotonin syndrome. Wash out SSRI 2–5 weeks before linezolid, or avoid combination."
+  },
+  {
+    "a": "sertraline",
+    "b": "linezolid",
+    "severity": "severe",
+    "description": "Risk of serotonin syndrome. Wash out SSRI 2 weeks before linezolid, or avoid combination."
+  },
+  {
+    "a": "fluoxetine",
+    "b": "ibuprofen",
+    "severity": "moderate",
+    "description": "SSRIs combined with NSAIDs increase GI bleeding risk. Consider gastroprotection or alternative analgesic."
+  },
+
+  {
+    "a": "ciprofloxacin",
+    "b": "calcium",
+    "severity": "moderate",
+    "description": "Calcium reduces ciprofloxacin absorption. Take ciprofloxacin at least 2 hours before or 6 hours after calcium-containing supplements/dairy."
+  },
+  {
+    "a": "ciprofloxacin",
+    "b": "iron",
+    "severity": "moderate",
+    "description": "Iron supplements reduce ciprofloxacin absorption. Separate doses by at least 2 hours."
+  },
+  {
+    "a": "levothyroxine",
+    "b": "calcium",
+    "severity": "moderate",
+    "description": "Calcium reduces absorption of levothyroxine. Take levothyroxine 4 hours apart from calcium supplements."
+  },
+  {
+    "a": "levothyroxine",
+    "b": "iron",
+    "severity": "moderate",
+    "description": "Iron reduces absorption of levothyroxine. Separate doses by 4 hours."
+  },
+
+  {
+    "a": "amoxicillin",
+    "b": "methotrexate",
+    "severity": "moderate",
+    "description": "Penicillins can raise methotrexate toxicity by reducing renal clearance."
+  },
+  {
+    "a": "azithromycin",
+    "b": "amiodarone",
+    "severity": "severe",
+    "description": "Both prolong QT interval; combination increases risk of fatal arrhythmia (torsades de pointes)."
+  },
+  {
+    "a": "azithromycin",
+    "b": "ondansetron",
+    "severity": "moderate",
+    "description": "Both prolong QT interval. Avoid combination if possible, especially in patients with cardiac risk."
+  },
+
+  {
+    "a": "alprazolam",
+    "b": "alcohol",
+    "severity": "severe",
+    "description": "Benzodiazepines combined with alcohol cause severe sedation and respiratory depression. Avoid."
+  },
+  {
+    "a": "diazepam",
+    "b": "alcohol",
+    "severity": "severe",
+    "description": "Benzodiazepines combined with alcohol cause severe sedation and respiratory depression. Avoid."
+  },
+  {
+    "a": "tramadol",
+    "b": "alcohol",
+    "severity": "severe",
+    "description": "Increased risk of seizures and respiratory depression. Avoid alcohol while on tramadol."
+  },
+
+  {
+    "a": "paracetamol",
+    "b": "alcohol",
+    "severity": "moderate",
+    "description": "Chronic or heavy alcohol use raises risk of liver injury with paracetamol. Keep paracetamol below 2 g/day if drinking regularly."
+  },
+  {
+    "a": "paracetamol",
+    "b": "warfarin",
+    "severity": "minor",
+    "description": "Regular high-dose paracetamol (>2 g/day for several days) can mildly raise INR. Monitor if taking long-term."
+  }
+]

@@ -5,6 +5,8 @@ import { medicineSchema } from '@/utils/validators';
 import { MEDICINE_FREQUENCY } from '@/utils/constants';
 import { FiX, FiSave, FiPlus, FiTrash2, FiClock } from 'react-icons/fi';
 import { Spinner } from '../common/Loader';
+import InteractionWarningList from './InteractionWarningList';
+import { previewInteractions } from '@/api/medicines.api';
 
 const MedicineForm = ({ initialData, onSubmit, onCancel, isSubmitting }) => {
   const {
@@ -35,6 +37,35 @@ const MedicineForm = ({ initialData, onSubmit, onCancel, isSubmitting }) => {
   });
 
   const watchFrequency = watch('frequency');
+  const watchName = watch('name');
+
+  const [interactionWarnings, setInteractionWarnings] = useState([]);
+  const [interactionLoading, setInteractionLoading] = useState(false);
+
+  // Debounced live interaction check as the user types the medicine name.
+  // Excludes the current medicine when editing so it doesn't compare to itself.
+  useEffect(() => {
+    const trimmed = (watchName || '').trim();
+    if (trimmed.length < 3) {
+      setInteractionWarnings([]);
+      return;
+    }
+    setInteractionLoading(true);
+    const handle = setTimeout(async () => {
+      try {
+        const response = await previewInteractions(
+          trimmed,
+          initialData?._id
+        );
+        setInteractionWarnings(response.data || []);
+      } catch (error) {
+        setInteractionWarnings([]);
+      } finally {
+        setInteractionLoading(false);
+      }
+    }, 500);
+    return () => clearTimeout(handle);
+  }, [watchName, initialData?._id]);
 
   // Auto-populate timings based on frequency
   useEffect(() => {
@@ -74,6 +105,19 @@ const MedicineForm = ({ initialData, onSubmit, onCancel, isSubmitting }) => {
         />
         {errors.name && (
           <p className="mt-1 text-sm text-danger-600">{errors.name.message}</p>
+        )}
+        {interactionLoading && (
+          <p className="mt-2 text-xs text-gray-500">Checking interactions…</p>
+        )}
+        {!interactionLoading && interactionWarnings.length > 0 && (
+          <InteractionWarningList
+            className="mt-3"
+            title="Possible interactions with current medicines"
+            warnings={interactionWarnings}
+            describePair={(w) =>
+              `${w.drugA || w.ingredientA} + ${w.againstMedicineName}`
+            }
+          />
         )}
       </div>
 

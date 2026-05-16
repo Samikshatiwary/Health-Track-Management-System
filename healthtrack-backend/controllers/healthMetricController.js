@@ -1,12 +1,14 @@
 const HealthMetric = require('../models/HealthMetric');
 const calculateBMI = require('../utils/calculateBMI');
+const paginate = require('../utils/paginate');
 
 
 exports.addHealthMetric = async (req, res) => {
   try {
     const healthMetric = await HealthMetric.create({
-      user: req.user._id,
       ...req.body,
+      profile: req.profile._id,
+      user: req.user._id,
     });
 
     res.status(201).json({
@@ -24,9 +26,9 @@ exports.addHealthMetric = async (req, res) => {
 
 exports.getHealthMetrics = async (req, res) => {
   try {
-    const { startDate, endDate, limit = 30 } = req.query;
+    const { startDate, endDate, page, limit } = req.query;
 
-    let query = { user: req.user._id };
+    let query = { profile: req.profile._id };
 
     if (startDate || endDate) {
       query.date = {};
@@ -34,14 +36,17 @@ exports.getHealthMetrics = async (req, res) => {
       if (endDate) query.date.$lte = new Date(endDate);
     }
 
-    const healthMetrics = await HealthMetric.find(query)
-      .sort({ date: -1 })
-      .limit(parseInt(limit));
+    const { items, pagination } = await paginate(HealthMetric, query, {
+      page,
+      limit: limit || 20,
+      sort: { date: -1 },
+    });
 
     res.json({
       success: true,
-      count: healthMetrics.length,
-      data: healthMetrics,
+      count: items.length,
+      pagination,
+      data: items,
     });
   } catch (error) {
     res.status(500).json({
@@ -56,7 +61,7 @@ exports.getHealthMetric = async (req, res) => {
   try {
     const healthMetric = await HealthMetric.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthMetric) {
@@ -83,7 +88,7 @@ exports.updateHealthMetric = async (req, res) => {
   try {
     let healthMetric = await HealthMetric.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthMetric) {
@@ -119,7 +124,7 @@ exports.deleteHealthMetric = async (req, res) => {
   try {
     const healthMetric = await HealthMetric.findOne({
       _id: req.params.id,
-      user: req.user._id,
+      profile: req.profile._id,
     });
 
     if (!healthMetric) {
@@ -177,7 +182,7 @@ exports.getHealthStatistics = async (req, res) => {
     startDate.setDate(startDate.getDate() - parseInt(days));
 
     const metrics = await HealthMetric.find({
-      user: req.user._id,
+      profile: req.profile._id,
       date: { $gte: startDate },
     }).sort({ date: 1 });
 

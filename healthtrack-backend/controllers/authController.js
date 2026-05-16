@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const Profile = require('../models/Profile');
 const generateToken = require('../utils/generateToken');
 const sendEmail = require('../services/emailService');
 
@@ -26,6 +27,16 @@ exports.register = async (req, res) => {
       gender,
     });
 
+    // every user gets a primary self-profile so existing endpoints can scope to it
+    const primaryProfile = await Profile.create({
+      account: user._id,
+      name: user.name,
+      relationship: 'self',
+      isPrimary: true,
+      dateOfBirth,
+      gender,
+    });
+
     // send welcome email
     try {
       await sendEmail({
@@ -43,6 +54,7 @@ exports.register = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        primaryProfileId: primaryProfile._id,
         token: generateToken(user._id),
       },
     });

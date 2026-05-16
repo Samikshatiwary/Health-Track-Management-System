@@ -26,22 +26,25 @@ const useAuthStore = create(
         set({ isLoading: true, error: null });
         try {
           const response = await registerUser(userData);
-          const { token, ...user } = response.data;
-          
+          const { token, primaryProfileId, ...user } = response.data;
+
           localStorage.setItem('token', token);
+          if (primaryProfileId) {
+            localStorage.setItem('activeProfileId', primaryProfileId);
+          }
           set({
             user,
             token,
             isAuthenticated: true,
             isLoading: false,
           });
-          
+
           toast.success('Registration successful! Welcome to HealthTrack.');
           return response;
         } catch (error) {
-          set({ 
-            isLoading: false, 
-            error: error.response?.data?.message || 'Registration failed' 
+          set({
+            isLoading: false,
+            error: error.response?.data?.message || 'Registration failed'
           });
           throw error;
         }
@@ -74,7 +77,7 @@ const useAuthStore = create(
       },
 
       // Get Current User
-      fetchUser: async () => {
+      fetchCurrentUser: async () => {
         const token = localStorage.getItem('token');
         if (!token) {
           set({ isAuthenticated: false, user: null });
@@ -110,6 +113,7 @@ const useAuthStore = create(
       // Logout
       logout: () => {
         logoutUser();
+        localStorage.removeItem('activeProfileId');
         set({
           user: null,
           token: null,
@@ -126,7 +130,7 @@ const useAuthStore = create(
       checkAuth: () => {
         const token = localStorage.getItem('token');
         if (token && !get().isAuthenticated) {
-          get().fetchUser();
+          get().fetchCurrentUser();
         }
       },
     }),
@@ -137,6 +141,16 @@ const useAuthStore = create(
         token: state.token,
         isAuthenticated: state.isAuthenticated,
       }),
+      // After rehydrating from localStorage, never trust a persisted
+      // `isAuthenticated: true` if there is no token. Otherwise the route
+      // guards bounce /login ↔ /dashboard on every load (the "blinking" loop).
+      onRehydrateStorage: () => (state) => {
+        if (state && !localStorage.getItem('token')) {
+          state.user = null;
+          state.token = null;
+          state.isAuthenticated = false;
+        }
+      },
     }
   )
 );
