@@ -213,7 +213,7 @@ const Home = () => {
           </p>
           <Link to="/register" className="btn bg-white text-primary-600 hover:bg-gray-100 btn-lg">
             Get Started for Free
-            <FiArrowRight className="w-5 h-5 ml-2" />
+            <FiArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>
