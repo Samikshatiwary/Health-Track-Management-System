@@ -7,9 +7,19 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Allowed CORS origins. A value set via a hosting dashboard's textarea can
+// pick up a trailing space or newline, which makes Node reject the
+// Access-Control-Allow-Origin header ("Invalid character in header content").
+// Trim every entry defensively, and allow a comma-separated list so multiple
+// frontends (e.g. preview + production) can be permitted.
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+    origin: allowedOrigins,
     credentials: true,
   })
 );
